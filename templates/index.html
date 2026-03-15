@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1a6b4a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>SafeGear AI</title>
+<link rel="manifest" href="/manifest.json" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.14);
+  --text: #111110;
+  --text-muted: #888580;
+  --text-subtle: #b8b5b0;
+  --accent: #1a6b4a;
+  --accent-light: #e8f5ee;
+  --accent-text: #145a3d;
+  --danger: #c0392b;
+  --danger-light: #fdf0ee;
+  --danger-text: #9c2d22;
+  --warn: #b45309;
+  --warn-light: #fef3e2;
+  --warn-text: #92420a;
+  --info: #1d4ed8;
+  --info-light: #eff6ff;
+  --info-text: #1e40af;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  font-size: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-mark svg { display: block; }
+
+.logo-text h1 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--text);
+}
+
+.logo-text p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.status-pill.live {
+  background: var(--accent-light);
+  border-color: transparent;
+  color: var(--accent-text);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-subtle);
+}
+
+.status-pill.live .status-dot {
+  background: var(--accent);
+  animation: blink 2s infinite;
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+.device-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+#fpsDisplay {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text-subtle);
+  min-width: 60px;
+}
+
+/* ── Layout ── */
+.page {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+  padding: 16px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ── Stats Row ── */
+.stats-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.stat-value.green { color: var(--accent); }
+.stat-value.red   { color: var(--danger); }
+.stat-value.amber { color: var(--warn); }
+.stat-value.blue  { color: var(--info); }
+
+.stat-sub {
+  font-size: 11px;
+  color: var(--text-subtle);
+  margin-top: 4px;
+}
+
+.stat-accent-bar {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px;
+  width: 100%;
+}
+
+.stat-accent-bar.green { background: var(--accent); }
+.stat-accent-bar.red   { background: var(--danger); }
+.stat-accent-bar.amber { background: var(--warn); }
+.stat-accent-bar.blue  { background: var(--info); }
+
+/* ── Card ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.card-body { padding: 16px; }
+
+/* ── Source Config ── */
+.source-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.source-grid-row2 {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto auto;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+select, input[type="text"] {
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  width: 100%;
+  transition: border-color .15s;
+}
+
+select:focus, input[type="text"]:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+/* ── Buttons ── */
+.btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: all .15s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: #155c3e; }
+
+.btn-danger {
+  background: var(--danger-light);
+  color: var(--danger-text);
+  border: 1px solid rgba(192,57,43,.15);
+}
+.btn-danger:hover { background: #fce4e1; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-strong);
+}
+.btn-ghost:hover { background: var(--bg); color: var(--text); }
+
+.btn-warn {
+  background: var(--warn-light);
+  color: var(--warn-text);
+  border: 1px solid rgba(180,83,9,.12);
+}
+.btn-warn:hover { background: #fde8c6; }
+
+/* ── Video ── */
+.video-wrap {
+  position: relative;
+  background: #0a0a0a;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  margin: 0 16px 16px;
+}
+
+#videoFeed {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.1);
+  color: rgba(255,255,255,.6);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.video-badge.live {
+  color: #4ade80;
+  border-color: rgba(74,222,128,.3);
+}
+
+.video-actions {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 14px;
+  flex-wrap: wrap;
+}
+
+/* ── Banner ── */
+.banner {
+  margin: 0 16px 10px;
+  padding: 10px 14px;
+  background: var(--accent-light);
+  border: 1px solid rgba(26,107,74,.15);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  color: var(--accent-text);
+  display: none;
+}
+
+/* ── Right Panel ── */
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+/* ── Worker Cards ── */
+.worker-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  background: var(--bg);
+  transition: border-color .2s;
+}
+
+.worker-card + .worker-card { margin-top: 8px; }
+.worker-card.safe   { border-color: rgba(26,107,74,.25); }
+.worker-card.violation { border-color: rgba(192,57,43,.3); background: #fdfaf9; }
+
+.worker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.worker-id {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.badge-safe      { background: var(--accent-light); color: var(--accent-text); }
+.badge-violation { background: var(--danger-light); color: var(--danger-text); }
+
+.ppe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.ppe-chip {
+  padding: 5px 4px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+.ppe-chip.ok      { background: var(--accent-light); color: var(--accent-text); }
+.ppe-chip.missing { background: var(--danger-light); color: var(--danger-text); }
+.ppe-chip.nd      { background: var(--bg); color: var(--text-subtle); border: 1px solid var(--border); }
+
+.ppe-chip-icon { font-size: 11px; display: block; margin-bottom: 1px; }
+
+.comp-wrap { margin-top: 6px; }
+.comp-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--text-subtle);
+  margin-bottom: 3px;
+}
+.comp-track {
+  height: 3px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.comp-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width .4s;
+}
+.comp-fill.high { background: var(--accent); }
+.comp-fill.mid  { background: var(--warn); }
+.comp-fill.low  { background: var(--danger); }
+
+.violation-note {
+  font-size: 11px;
+  color: var(--danger-text);
+  background: var(--danger-light);
+  padding: 4px 7px;
+  border-radius: var(--radius-sm);
+  margin-top: 6px;
+}
+
+/* ── Alert List ── */
+.alert-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.alert-item {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-light);
+  border-left: 2px solid var(--danger);
+}
+
+.alert-time { font-size: 10.5px; color: var(--danger-text); opacity: .7; margin-bottom: 2px; }
+.alert-msg  { font-size: 12px; color: var(--danger-text); }
+.alert-link { font-size: 11px; color: var(--info); text-decoration: none; margin-left: 6px; }
+
+/* ── Employee Cards ── */
+.emp-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  background: var(--bg);
+}
+
+.emp-card + .emp-card { margin-top: 6px; }
+
+.emp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.emp-name { font-size: 13px; font-weight: 500; }
+.emp-mins {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  background: var(--warn-light);
+  color: var(--warn-text);
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+
+.emp-meta { font-size: 11px; color: var(--text-muted); }
+
+.timeline {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 22px;
+  margin-top: 6px;
+}
+
+.timeline span {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.timeline span.active { background: var(--warn); }
+
+/* ── Multi-cam grid ── */
+.cam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.cam-tile {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.cam-tile-label {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.cam-tile img { width: 100%; display: block; }
+
+/* ── Downloads ── */
+.dl-row {
+  display: flex;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dl-link {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-light);
+  transition: background .15s;
+}
+.dl-link:hover { background: #d4eddf; }
+
+/* ── Divider ── */
+.divider { height: 1px; background: var(--border); margin: 0; }
+
+/* ── Empty ── */
+.empty {
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--text-subtle);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* ── Toast ── */
+#toasts {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+}
+
+.toast {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 12.5px;
+  max-width: 300px;
+  box-shadow: var(--shadow-md);
+  animation: toastIn .25s ease;
+}
+
+.toast.success { border-left: 3px solid var(--accent); }
+.toast.error   { border-left: 3px solid var(--danger); }
+.toast.info    { border-left: 3px solid var(--info); }
+
+@keyframes toastIn { from { transform: translateX(20px); opacity: 0 } to { transform: none; opacity: 1 } }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+
+/* ── Section tabs ── */
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 10px 16px 0;
+}
+
+.tab {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all .15s;
+}
+
+.tab.active {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header>
+  <div class="logo">
+    <div class="logo-mark">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <rect x="2" y="2" width="6" height="6" rx="1.5" fill="white" opacity=".9"/>
+        <rect x="10" y="2" width="6" height="6" rx="1.5" fill="white" opacity=".6"/>
+        <rect x="2" y="10" width="6" height="6" rx="1.5" fill="white" opacity=".6"/>
+        <rect x="10" y="10" width="6" height="6" rx="1.5" fill="white" opacity=".9"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <h1>SafeGear AI</h1>
+      <p>AI-Driven Industrial Safety · CodeFiesta 6.0</p>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <button id="installBtn" class="btn btn-primary" style="display:inline-flex; padding:5px 10px; font-size:11px;">Install App</button>
+    <span class="device-badge" id="deviceBadge">CPU</span>
+    <span id="fpsDisplay"></span>
+    <div class="status-pill" id="statusPill">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Offline</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── Page ── -->
+<div class="page">
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <!-- Hidden workers count card per request -->
+    <div class="stat" style="display:none;">
+      <div class="stat-label">Workers detected</div>
+      <div class="stat-value blue" id="statWorkers">0</div>
+      <div class="stat-sub">Active in frame</div>
+      <div class="stat-accent-bar blue"></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Compliance rate</div>
+      <div class="stat-value green" id="statCompliance">—</div>
+      <div class="stat-sub">Overall safety score</div>
+      <div class="stat-accent-bar green"></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Active violations</div>
+      <div class="stat-value red" id="statViolations">0</div>
+      <div class="stat-sub">Workers at risk</div>
+      <div class="stat-accent-bar red"></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Recent alerts</div>
+      <div class="stat-value amber" id="statAlerts">0</div>
+      <div class="stat-sub">Last 60 seconds</div>
+      <div class="stat-accent-bar amber"></div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Total tracked</div>
+      <div class="stat-value blue" id="statTotal">0</div>
+      <div class="stat-sub">Session workers</div>
+      <div class="stat-accent-bar blue"></div>
+    </div>
+  </div>
+
+  <!-- Left: Feed + Cams -->
+  <div style="display:flex;flex-direction:column;gap:12px;">
+
+    <!-- Live Feed Card -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Live feed</span>
+      </div>
+
+      <!-- Source row 1 -->
+      <div class="source-grid">
+        <select id="videoSelect">
+          <option value="">Select video source…</option>
+          <option value="0">Webcam (Camera 0)</option>
+        </select>
+        <input type="text" id="sourceInput" placeholder="Or enter path / URL" />
+        <input type="text" id="cameraId" placeholder="Camera ID" style="width:120px" />
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-primary" onclick="startPipeline()">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><polygon points="3,1 11,6 3,11"/></svg>
+            Start
+          </button>
+          <button class="btn btn-danger" onclick="stopPipeline()">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><rect width="10" height="10" rx="1.5"/></svg>
+            Stop
+          </button>
+        </div>
+      </div>
+
+      <!-- Banner -->
+      <div class="banner" id="videoEndBanner" style="display:none;">
+        ✓ Video playback complete. Select a new source to continue.
+      </div>
+
+      <!-- Video -->
+      <div class="video-wrap">
+        <img id="videoFeed" src="" alt="Feed" />
+        <div class="video-badge" id="liveBadge">Offline</div>
+      </div>
+
+      <!-- Actions -->
+      <div class="video-actions">
+        <button class="btn btn-ghost" onclick="pauseResume()">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="currentColor"><rect x="1" y="1" width="3" height="9" rx="1"/><rect x="7" y="1" width="3" height="9" rx="1"/></svg>
+          Pause / Resume
+        </button>
+        <button class="btn btn-ghost" onclick="takeSnapshot()">
+          <svg width="12" height="11" viewBox="0 0 12 11" fill="currentColor"><path d="M4.5 1L3.5 3H1.5C.67 3 0 3.67 0 4.5v5C0 10.33.67 11 1.5 11h9c.83 0 1.5-.67 1.5-1.5v-5C12 3.67 11.33 3 10.5 3H8.5L7.5 1h-3zM6 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+          Snapshot
+        </button>
+        <button class="btn btn-ghost" onclick="addCameraToGrid()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Add to grid
+        </button>
+        <button class="btn btn-ghost" onclick="clearAlerts()" style="margin-left:auto">
+          <svg width="11" height="12" viewBox="0 0 11 12" fill="currentColor"><path d="M1 3h9m-1 0l-.5 7.5a1 1 0 01-1 .5h-4a1 1 0 01-1-.5L2 3m2 0V2h3v1"/></svg>
+          Clear alerts
+        </button>
+      </div>
+    </div>
+
+    <!-- Multi-cam grid -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Multi-camera grid</span>
+      </div>
+      <div class="card-body">
+        <div class="cam-grid" id="cameraGrid">
+          <div class="empty">No cameras added.<br/>Use "Add to grid" to monitor multiple feeds.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Right Panel -->
+  <div class="right-panel">
+
+    <!-- Workers + Employees (tabbed) -->
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('workers',this)">Workers</button>
+        <button class="tab" onclick="switchTab('employees',this)">Employees</button>
+      </div>
+      <div class="divider" style="margin-top:0"></div>
+
+      <div id="tab-workers" class="tab-content active">
+        <div style="padding:12px;" id="workerList">
+          <div class="empty">No workers detected.<br/>Start the camera to begin.</div>
+        </div>
+      </div>
+
+      <div id="tab-employees" class="tab-content">
+        <div class="dl-row">
+          <a class="dl-link" href="/api/employees/report.csv">Download CSV</a>
+          <a class="dl-link" href="/api/employees/report.pdf">Download PDF</a>
+        </div>
+        <div style="padding:12px;" id="employeeList">
+          <div class="empty">No employees loaded.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Violation Log -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Violation log</span>
+        <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px" onclick="clearAlerts()">Clear</button>
+      </div>
+      <div class="card-body" style="padding:12px">
+        <div class="alert-feed" id="alertList">
+          <div class="empty">No violations detected.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+let paused = false;
+let isRunning = false;
+let pollTimer = null;
+let videoEnded = false;
+let currentCam = 'cam0';
+
+const $ = id => document.getElementById(id);
+
+function showToast(msg, type = 'info') {
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  $('toasts').appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+async function apiPost(url, data = {}) {
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  return r.json();
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  $('tab-' + name).classList.add('active');
+}
+
+async function loadVideoFiles() {
+  try {
+    const r = await fetch('/api/videos').then(r => r.json());
+    const sel = $('videoSelect');
+    (r.videos || []).forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v.path;
+      opt.textContent = `${v.name} (${v.size_mb} MB)`;
+      sel.appendChild(opt);
+    });
+  } catch(e) {}
+}
+
+async function startPipeline() {
+  let src = $('videoSelect').value;
+  const manual = $('sourceInput').value.trim();
+  const camId = $('cameraId').value.trim() || 'cam0';
+  if (manual) src = manual;
+  if (!src) { showToast('Please select a video source first.', 'error'); return; }
+
+  const source = /^\d+$/.test(src) ? parseInt(src) : src;
+  await apiPost('/api/start', { source, cam_id: camId });
+  currentCam = camId;
+  isRunning = true;
+  videoEnded = false;
+  $('videoEndBanner').style.display = 'none';
+  $('videoFeed').src = `/video_feed?cam=${camId}&t=${Date.now()}`;
+  setLiveStatus(true);
+  startPolling();
+  showToast('Started: ' + (typeof source === 'number' ? 'Camera ' + source : source.split(/[/\\]/).pop()), 'success');
+}
+
+function addCameraToGrid() {
+  let src = $('videoSelect').value;
+  const manual = $('sourceInput').value.trim();
+  const camId = $('cameraId').value.trim() || 'cam0';
+  if (manual) src = manual;
+  if (!src) { showToast('Select a source first.', 'error'); return; }
+  const source = /^\d+$/.test(src) ? parseInt(src) : src;
+  apiPost('/api/start', { source, cam_id: camId });
+
+  const grid = $('cameraGrid');
+  if (grid.querySelector('.empty')) grid.innerHTML = '';
+  let tile = grid.querySelector(`[data-cam="${camId}"]`);
+  if (!tile) {
+    tile = document.createElement('div');
+    tile.className = 'cam-tile';
+    tile.setAttribute('data-cam', camId);
+    tile.innerHTML = `<div class="cam-tile-label">Camera ${camId}</div><img src="" alt="${camId}" />`;
+    grid.appendChild(tile);
+  }
+  tile.querySelector('img').src = `/video_feed?cam=${camId}&t=${Date.now()}`;
+  showToast('Added: ' + camId, 'success');
+}
+
+async function stopPipeline() {
+  await apiPost('/api/stop', { cam_id: currentCam });
+  isRunning = false;
+  $('videoFeed').src = '';
+  setLiveStatus(false);
+  stopPolling();
+  showToast('Stopped');
+}
+
+async function pauseResume() {
+  if (paused) {
+    await apiPost('/api/resume', { cam_id: currentCam });
+    paused = false;
+    showToast('Resumed');
+  } else {
+    await apiPost('/api/pause', { cam_id: currentCam });
+    paused = true;
+    showToast('Paused');
+  }
+}
+
+async function takeSnapshot() {
+  const r = await apiPost('/api/snapshot', { cam_id: currentCam });
+  if (r.status === 'ok') {
+    showToast(`Snapshot saved: ${r.file}`, 'success');
+    window.open(r.url, '_blank');
+  } else {
+    showToast('Snapshot failed.', 'error');
+  }
+}
+
+function clearAlerts() {
+  $('alertList').innerHTML = '<div class="empty">No violations detected.</div>';
+  showToast('Alerts cleared');
+}
+
+function setLiveStatus(live) {
+  const pill = $('statusPill');
+  const badge = $('liveBadge');
+  const txt = $('statusText');
+  if (live) {
+    pill.classList.add('live');
+    badge.textContent = 'Live';
+    badge.classList.add('live');
+    txt.textContent = 'Live';
+  } else {
+    pill.classList.remove('live');
+    badge.textContent = 'Offline';
+    badge.classList.remove('live');
+    txt.textContent = 'Offline';
+  }
+}
+
+function startPolling() {
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(refreshStats, 1000);
+}
+
+function stopPolling() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+}
+
+async function refreshStats() {
+  try {
+    const [stats, workers] = await Promise.all([
+      fetch(`/api/stats?cam=${currentCam}`).then(r => r.json()),
+      fetch(`/api/workers?cam=${currentCam}`).then(r => r.json())
+    ]);
+    updateStats(stats);
+    updateWorkers(workers.workers || []);
+    refreshEmployees();
+
+    if (stats.video_ended && !videoEnded) {
+      videoEnded = true;
+      $('videoEndBanner').style.display = 'block';
+      $('liveBadge').textContent = 'Complete';
+      $('statusText').textContent = 'Complete';
+      showToast('Playback complete', 'success');
+    }
+
+    if (stats.device) {
+      const badge = $('deviceBadge');
+      if (stats.using_gpu) {
+        badge.textContent = 'GPU: ' + stats.device;
+        badge.style.background = 'var(--accent-light)';
+        badge.style.color = 'var(--accent-text)';
+      } else {
+        badge.textContent = 'CPU';
+        badge.style.background = '';
+        badge.style.color = '';
+      }
+    }
+  } catch(e) {}
+}
+
+function updateStats(stats) {
+  $('statWorkers').textContent = stats.active_workers ?? 0;
+  $('statCompliance').textContent = (stats.compliance_rate != null) ? (stats.compliance_rate + '%') : '—';
+  $('statViolations').textContent = stats.active_violations ?? 0;
+  $('statAlerts').textContent = stats.recent_violations_count ?? 0;
+  $('statTotal').textContent = stats.total_workers_tracked ?? 0;
+
+  let fps = stats.fps ? `${stats.fps} fps` : '';
+  if (stats.total_frames > 0 && stats.frame_count > 0) {
+    const pct = Math.round(stats.frame_count / stats.total_frames * 100);
+    fps += `  ${pct}%`;
+  }
+  $('fpsDisplay').textContent = fps;
+
+  const alerts = stats.alerts || [];
+  if (alerts.length > 0) {
+    $('alertList').innerHTML = alerts.map(a => {
+      const snap = a.snapshot ? `<a class="alert-link" href="${a.snapshot}" target="_blank">Snapshot</a>` : '';
+      const emp = a.employee_id ? ` · Emp: ${a.employee_id}` : '';
+      return `<div class="alert-item">
+        <div class="alert-time">${a.time} · Worker #${a.worker_id}${emp}</div>
+        <div class="alert-msg">${a.violation} · ${a.compliance}%${snap}</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+async function refreshEmployees() {
+  try {
+    const data = await fetch(`/api/employees?cam=${currentCam}`).then(r => r.json());
+    updateEmployees(data.employees || []);
+  } catch(e) {}
+}
+
+function updateEmployees(list) {
+  if (!list.length) {
+    $('employeeList').innerHTML = '<div class="empty">No employees loaded.</div>';
+    return;
+  }
+  $('employeeList').innerHTML = list.map(e => {
+    const name = e.name || ('Employee ' + e.id);
+    const phone = e.phone || 'N/A';
+    const mins = e.violation_minutes ?? 0;
+    const tracks = (e.track_ids || []).join(', ') || 'Unassigned';
+    const timeline = e.violation_timeline || [];
+    const maxV = timeline.length ? Math.max(...timeline, 1) : 1;
+    const bars = timeline.map(v => {
+      const h = Math.round(v / maxV * 100);
+      return `<span class="${v > 0 ? 'active' : ''}" style="height:${h}%;"></span>`;
+    }).join('');
+    return `<div class="emp-card">
+      <div class="emp-header">
+        <span class="emp-name">${name}</span>
+        <span class="emp-mins">${mins} min</span>
+      </div>
+      <div class="emp-meta">${phone} · ${tracks}</div>
+      <div class="timeline">${bars}</div>
+    </div>`;
+  }).join('');
+}
+
+function updateWorkers(workers) {
+  if (!workers.length) {
+    $('workerList').innerHTML = '<div class="empty">No workers in frame.</div>';
+    return;
+  }
+  $('workerList').innerHTML = workers.map(w => {
+    const isViol = w.status === 'VIOLATION';
+    const ppe = w.ppe_status || {};
+    const compliance = w.compliance_rate ?? 100;
+    const fillClass = compliance >= 80 ? 'high' : compliance >= 50 ? 'mid' : 'low';
+
+    const items = [
+      { key: 'helmet', label: 'Helmet', icon: '⛑' },
+      { key: 'vest',   label: 'Vest',   icon: '🦺' },
+      { key: 'gloves', label: 'Gloves', icon: '🧤' },
+    ].map(p => {
+      const st = ppe[p.key] || 'UNDETECTED';
+      const cls = st === 'OK' ? 'ok' : st === 'MISSING' ? 'missing' : 'nd';
+      const lbl = st === 'OK' ? '✓' : st === 'MISSING' ? '✗' : '?';
+      return `<div class="ppe-chip ${cls}"><span class="ppe-chip-icon">${lbl}</span>${p.label}</div>`;
+    }).join('');
+
+    const violNote = (w.violations && w.violations.length)
+      ? `<div class="violation-note">${w.violations.join(' · ')}</div>` : '';
+
+    return `<div class="worker-card ${isViol ? 'violation' : 'safe'}">
+      <div class="worker-row">
+        <span class="worker-id">Worker #${w.track_id}</span>
+        <span class="badge ${isViol ? 'badge-violation' : 'badge-safe'}">${w.status}</span>
+      </div>
+      <div class="ppe-grid">${items}</div>
+      ${violNote}
+      <div class="comp-wrap">
+        <div class="comp-labels"><span>Compliance</span><span>${compliance}%</span></div>
+        <div class="comp-track"><div class="comp-fill ${fillClass}" style="width:${compliance}%"></div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.addEventListener('load', async () => {
+  await loadVideoFiles();
+  try {
+    const status = await fetch(`/api/status?cam=${currentCam}`).then(r => r.json());
+    if (status.running) {
+      isRunning = true;
+      $('videoFeed').src = `/video_feed?cam=${currentCam}&t=${Date.now()}`;
+      setLiveStatus(true);
+      startPolling();
+    }
+  } catch(e) {}
+  showToast('PPE Monitor ready. Select a source and click Start.', 'info');
+});
+
+</script>
+<script src="/static/pwa-register.js"></script>
+</body>
+</html>

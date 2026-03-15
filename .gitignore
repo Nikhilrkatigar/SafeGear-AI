@@ -1,0 +1,82 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyCharm
+.pytest_cache/
+
+# Generated files
+*.log
+*.pot
+
+# Models and weights
+models/*.pt
+models/*.pth
+models/runs/
+
+# Data files
+dataset/images/
+dataset/labels/
+data/employees.json
+
+# Outputs and logs
+logs/
+runs/
+static/uploads/*
+!static/uploads/.gitkeep
+
+# System files
+.DS_Store
+Thumbs.db
+.env
+.env.local
+
+# OS
+*.exe
+*.bat
+run.bat
+
+# Testing
+.coverage
+htmlcov/
+
+# Node modules (if using frontend build tools)
+node_modules/
+dist/
+
+# Temporary files
+*.tmp
+temp/
+*.cache
+
+# Video files (keeping small samples only)
+*.mp4
+*.avi
+*.mov
+!sample_data/*.mp4
+
+# Large files
+*.zip
+*.rar
+*.7z

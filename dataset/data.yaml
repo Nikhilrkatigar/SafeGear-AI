@@ -1,0 +1,13 @@
+path: dataset
+train: images/train
+val: images/val
+
+nc: 7
+names:
+  - person
+  - helmet
+  - no_helmet
+  - safety_vest
+  - no_vest
+  - gloves
+  - no_gloves

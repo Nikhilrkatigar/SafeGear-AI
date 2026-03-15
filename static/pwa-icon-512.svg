@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="88" fill="#1a6b4a" />
+  <rect x="64" y="64" width="384" height="384" rx="72" fill="#0f4f36" />
+  <path d="M116 246c0-77 63-140 140-140s140 63 140 140v96H116v-96z" fill="#f7c948" />
+  <path d="M154 246c0-56 46-102 102-102s102 46 102 102v58H154v-58z" fill="#ffe08a" />
+  <rect x="150" y="304" width="212" height="44" rx="22" fill="#ffffff" />
+  <text x="256" y="416" text-anchor="middle" font-family="Arial, sans-serif" font-size="72" font-weight="700" fill="#ffffff">PPE</text>
+</svg>
